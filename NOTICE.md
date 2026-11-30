@@ -1,7 +1,8 @@
 # Sources and licenses
 
-- Deployment files and `primitives/aubo_arm/`: MulanPSL-2.0, as declared by
-  the adapter package. Full license in `LICENSE`.
+- Deployment files: MulanPSL-2.0. Full license in `LICENSE`. The arm primitive
+  lives in [`syswonder/primitive-aubo-i5h-arm-rbnx`](https://github.com/syswonder/primitive-aubo-i5h-arm-rbnx)
+  under MulanPSL-2.0.
 - `skills/wave/`: derived from the colleague-provided AUBO Robonix wave
   package, with feedback freshness, completion and timeout handling changes.
   The original package declares Apache-2.0; full license in

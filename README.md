@@ -1,7 +1,7 @@
 # AUBO i5H for Robonix
 
-AUBO i5H 的 Robonix 部署仓库，包含机械臂 primitive、wave skill、本体模型和部署清单。
-控制链路为 **Robonix → AUBO primitive → 官方 `pyaubo_sdk` → 控制柜**。
+AUBO i5H 的 Robonix 部署仓库，引用 [`primitive-aubo-i5h-arm-rbnx`](https://github.com/syswonder/primitive-aubo-i5h-arm-rbnx) 机械臂原语，并包含 `wave` skill、本体模型和部署清单。
+控制链路为 **Robonix → `aubo_arm` primitive → 官方 `pyaubo_sdk` → 控制柜**。
 
 ![robot image](assets/robot.jpg)
 
@@ -10,8 +10,7 @@ AUBO i5H 的 Robonix 部署仓库，包含机械臂 primitive、wave skill、本
 - Ubuntu 22.04 x86_64、Python 3.10、ROS 2 Humble。
 - Robonix 版本基线：`addb97dc9d9511f5994d9bbc86f32a1c85f32868`。
 - SDK：`pyaubo_sdk==0.26.0rc6`，控制器接口版本 `0.26.0`。
-- 配置对象：`aubo_i5H / rob1`。两份部署清单中的 `endpoint` 需指向实际控制柜。
-  SDK 后端从该字段读取主机地址，实际使用 TCP `30004`；HTTP URL 格式为兼容配置保留。
+- 配置对象：`aubo_i5H / rob1`。两份部署清单中的 `host` 需指向实际控制柜地址（默认 TCP `30004`）。
 
 已验证的驱动与 wave 源码原样保留；本包将现场 Docker 外层整理为原生启动脚本。
 此次整理未执行构建、软件测试或实机测试，不将新的原生启动入口标为已经实机验证。
@@ -57,7 +56,7 @@ AUBO_ENABLE_MOTION=1 ./start.sh motion
 
 运动配置仅开放接口，不自动上电、启动控制器 Runtime 或发送运动目标。
 上电及运行模式由现场操作员在控制柜侧准备。认证文件也可由 `AUBO_RPC_CREDENTIALS` 指定。
-日志位于 `rbnx-boot/logs/`，驱动状态位于 `.runtime/arm-status.json`。
+日志位于 `rbnx-boot/logs/`。
 停止后再次 `./start.sh` 即以只读模式启动，不重放旧目标。
 
 ## 接口与模型
@@ -78,7 +77,7 @@ URDF 包含此次集成机械臂的标定与 TCP；更换机械臂或 TCP 时应
 
 组织方式参考官方 [Ranger Mini 部署仓库](https://github.com/syswonder/robot-agilex-ranger_mini_v3)。
 将本目录内容放在独立 GitHub 仓库根目录，建议仓库名 `robot-aubo-i5h`。
-`primitives/`、`skills/` 是本仓库内的相对路径依赖，无需修改 Robonix 核心源码。
+机械臂原语通过 `url:` 引用独立仓库 [`primitive-aubo-i5h-arm-rbnx`](https://github.com/syswonder/primitive-aubo-i5h-arm-rbnx)，`skills/` 是本仓库内的相对路径依赖。
 
 由提交人填写两份部署清单 `catalog.maintainers` 中的真实 `姓名 <邮箱>`，然后向
 [robonix-package-catalog](https://github.com/syswonder/robonix-package-catalog)

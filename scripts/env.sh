@@ -11,7 +11,5 @@ export ROS_LOCALHOST_ONLY=1
 export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
 export ROBONIX_PROVIDER_BIND_HOST=127.0.0.1
 export ROBONIX_ADVERTISE_HOST=127.0.0.1
-export AUBO_URDF="$ROOT/model/aubo_i5H.urdf"
-export AUBO_STATUS_FILE="$ROOT/.runtime/arm-status.json"
 export AUBO_RPC_CREDENTIALS="${AUBO_RPC_CREDENTIALS:-$ROOT/.runtime/sdk-credentials.json}"
 cd "$ROOT"
